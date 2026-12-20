@@ -2,6 +2,10 @@
 
 A community blanket-drive and distribution coordination application.
 
+## Live Demo
+
+[Open Blanket Run](https://blanket-run-dtuz.vercel.app/)
+
 ## Tech stack
 
 - React + TypeScript
