@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered volunteer or coordinator profile with isolated PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["volunteer", "coordinator"] },
+        "vehicleNote": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "vehicleNote", "createdAt", "updatedAt"]
+    },
+    "CollectionPoint": {
+      "title": "CollectionPoint",
+      "description": "Physical neighborhood donation drop-off hub holding blankets and jackets.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgScope": { "type": "string", "enum": ["blanket-run"] },
+        "name": { "type": "string", "maxLength": 80 },
+        "neighborhood": { "type": "string", "maxLength": 60 },
+        "address": { "type": "string", "maxLength": 140 },
+        "hours": { "type": "string", "maxLength": 60 },
+        "contactName": { "type": "string", "maxLength": 60 },
+        "blanketsAvailable": { "type": "integer" },
+        "jacketsAvailable": { "type": "integer" },
+        "blanketsReserved": { "type": "integer" },
+        "jacketsReserved": { "type": "integer" },
+        "version": { "type": "integer" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orgScope", "name", "neighborhood", "address", "hours", "contactName",
+        "blanketsAvailable", "jacketsAvailable", "blanketsReserved", "jacketsReserved",
+        "version", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "Bundle": {
+      "title": "Bundle",
+      "description": "Packed tote or bundle of donated blankets and jackets available for atomic claim.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgScope": { "type": "string", "enum": ["blanket-run"] },
+        "collectionPointId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "collectionPointName": { "type": "string", "maxLength": 80 },
+        "label": { "type": "string", "maxLength": 60 },
+        "itemType": { "type": "string", "enum": ["blankets", "jackets", "mixed"] },
+        "blanketCount": { "type": "integer" },
+        "jacketCount": { "type": "integer" },
+        "sizeNote": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["available", "claimed", "in_transit", "delivered"] },
+        "claimedByUid": { "type": "string", "maxLength": 128 },
+        "claimedByName": { "type": "string", "maxLength": 80 },
+        "claimId": { "type": "string", "maxLength": 128 },
+        "shelterId": { "type": "string", "maxLength": 128 },
+        "shelterName": { "type": "string", "maxLength": 80 },
+        "version": { "type": "integer" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orgScope", "collectionPointId", "collectionPointName", "label", "itemType",
+        "blanketCount", "jacketCount", "sizeNote", "status", "claimedByUid", "claimedByName",
+        "claimId", "shelterId", "shelterName", "version", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "Shelter": {
+      "title": "Shelter",
+      "description": "Nearby shelter with live blanket and jacket demand tracking and revision numbers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgScope": { "type": "string", "enum": ["blanket-run"] },
+        "name": { "type": "string", "maxLength": 80 },
+        "neighborhood": { "type": "string", "maxLength": 60 },
+        "address": { "type": "string", "maxLength": 140 },
+        "hours": { "type": "string", "maxLength": 60 },
+        "priority": { "type": "string", "enum": ["critical", "urgent", "standard"] },
+        "blanketsNeeded": { "type": "integer" },
+        "jacketsNeeded": { "type": "integer" },
+        "blanketsEnRoute": { "type": "integer" },
+        "jacketsEnRoute": { "type": "integer" },
+        "blanketsFulfilled": { "type": "integer" },
+        "jacketsFulfilled": { "type": "integer" },
+        "lastNeedChangeNote": { "type": "string", "maxLength": 160 },
+        "needRevision": { "type": "integer" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orgScope", "name", "neighborhood", "address", "hours", "priority",
+        "blanketsNeeded", "jacketsNeeded", "blanketsEnRoute", "jacketsEnRoute",
+        "blanketsFulfilled", "jacketsFulfilled", "lastNeedChangeNote", "needRevision",
+        "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "Claim": {
+      "title": "Claim",
+      "description": "Volunteer pickup claim linking a reserved bundle to a shelter request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgScope": { "type": "string", "enum": ["blanket-run"] },
+        "bundleId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bundleLabel": { "type": "string", "maxLength": 60 },
+        "collectionPointId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "collectionPointName": { "type": "string", "maxLength": 80 },
+        "shelterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shelterName": { "type": "string", "maxLength": 80 },
+        "volunteerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "volunteerName": { "type": "string", "maxLength": 80 },
+        "blanketCount": { "type": "integer" },
+        "jacketCount": { "type": "integer" },
+        "shelterNeedRevisionAtClaim": { "type": "integer" },
+        "status": { "type": "string", "enum": ["claimed", "picked_up", "delivered", "released"] },
+        "needsReview": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orgScope", "bundleId", "bundleLabel", "collectionPointId", "collectionPointName",
+        "shelterId", "shelterName", "volunteerUid", "volunteerName", "blanketCount", "jacketCount",
+        "shelterNeedRevisionAtClaim", "status", "needsReview", "note", "createdAt", "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable operational audit entry for stock changes, claims, blocked conflicts, and mid-route edits.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgScope": { "type": "string", "enum": ["blanket-run"] },
+        "eventType": {
+          "type": "string",
+          "enum": ["claim", "release", "pickup", "deliver", "conflict_blocked", "need_changed", "reroute", "restock", "bundle_created", "seed"]
+        },
+        "summary": { "type": "string", "maxLength": 200 },
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "maxLength": 80 },
+        "collectionPointId": { "type": "string", "maxLength": 128 },
+        "shelterId": { "type": "string", "maxLength": 128 },
+        "bundleId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orgScope", "eventType", "summary", "actorUid", "actorName",
+        "collectionPointId", "shelterId", "bundleId", "createdAt"
+      ]
+    },
+    "SeedState": {
+      "title": "SeedState",
+      "description": "Sentinel document ensuring starter community data is seeded only once.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private volunteer profiles containing email and role; restricted to owner or admin."
+    },
+    "/collectionPoints/{pointId}": {
+      "schema": { "$ref": "#/entities/CollectionPoint" },
+      "description": "Neighborhood donation drop-off points and live stock counters."
+    },
+    "/bundles/{bundleId}": {
+      "schema": { "$ref": "#/entities/Bundle" },
+      "description": "Claimable totes of donated blankets and jackets with optimistic version numbers."
+    },
+    "/shelters/{shelterId}": {
+      "schema": { "$ref": "#/entities/Shelter" },
+      "description": "Nearby shelter demand targets and revision numbers for mid-route change alerts."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/Claim" },
+      "description": "Volunteer pickup claims and delivery status lifecycle."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Append-only operational audit trail."
+    },
+    "/meta/{metaId}": {
+      "schema": { "$ref": "#/entities/SeedState" },
+      "description": "Single sentinel doc preventing duplicate demo seeding."
+    }
+  }
+}
