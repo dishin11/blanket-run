@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F0F2F2;
+  --color-surface: #FFFFFF;
+  --color-squid: #131921;
+  --color-navy: #232F3E;
+  --color-ink: #0F1111;
+  --color-ink-muted: #565959;
+  --color-hairline: #D5D9D9;
+  --color-accent: #FF9900;
+  --color-accent-hover: #F08804;
+  --color-link: #007185;
+  --color-link-hover: #005A6B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #F0F2F2;
+    color: #0F1111;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  html.dark body {
+    background-color: #0D1117;
+    color: #E6EDF3;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-fade {
+  animation: panelFade 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-fade {
+    animation: none;
+  }
+}
+
+/* AWS Console / Amazon Fulfillment Dark Mode Overrides */
+html.dark .bg-\[\#F0F2F2\] {
+  background-color: #0D1117;
+}
+html.dark .bg-white {
+  background-color: #161B22;
+}
+html.dark .bg-\[\#F7F8F8\],
+html.dark .bg-\[\#FAFAFA\] {
+  background-color: #1C232D;
+}
+html.dark .bg-\[\#EAEDED\] {
+  background-color: #212936;
+}
+html.dark .bg-\[\#E3E6E6\],
+html.dark .bg-slate-100 {
+  background-color: #222B38;
+}
+html.dark .bg-slate-200 {
+  background-color: #2D3748;
+}
+html.dark .bg-\[\#131921\] {
+  background-color: #0A0E13;
+}
+html.dark .bg-\[\#232F3E\] {
+  background-color: #131B26;
+}
+html.dark .bg-\[\#131921\]\/55 {
+  background-color: rgba(3, 6, 10, 0.72);
+}
+
+/* Status tinted panels & surfaces */
+html.dark .bg-emerald-50\/60 {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+html.dark .bg-red-50,
+html.dark .bg-red-50\/50 {
+  background-color: rgba(239, 68, 68, 0.12);
+}
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/60 {
+  background-color: rgba(245, 158, 11, 0.13);
+}
+
+/* Hover states */
+html.dark .hover\:bg-\[\#F7F8F8\]:hover,
+html.dark .hover\:bg-\[\#F7F8F8\]\/70:hover {
+  background-color: #1F2733;
+}
+html.dark .hover\:bg-\[\#EAEDED\]:hover,
+html.dark .hover\:bg-\[\#E3E6E6\]:hover {
+  background-color: #273140;
+}
+html.dark .hover\:bg-\[\#F0F2F2\]:hover {
+  background-color: #1C232D;
+}
+html.dark .hover\:bg-\[\#131921\]:hover {
+  background-color: #0A0E13;
+}
+html.dark .hover\:bg-amber-100:hover {
+  background-color: rgba(245, 158, 11, 0.22);
+}
+html.dark .hover\:bg-red-50:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+/* Typography & ink */
+html.dark .text-\[\#0F1111\] {
+  color: #E6EDF3;
+}
+html.dark .text-\[\#565959\] {
+  color: #9BA6B2;
+}
+html.dark .text-\[\#888C8C\] {
+  color: #7D8896;
+}
+html.dark .text-\[\#232F3E\] {
+  color: #C9D3DF;
+}
+html.dark .text-\[\#232F3E\]\/60 {
+  color: rgba(201, 211, 223, 0.65);
+}
+html.dark .text-slate-600 {
+  color: #9BA6B2;
+}
+html.dark .text-\[\#007185\] {
+  color: #4DB8C9;
+}
+html.dark .hover\:text-\[\#005A6B\]:hover {
+  color: #74CDD9;
+}
+html.dark .hover\:text-\[\#0F1111\]:hover {
+  color: #F0F6FC;
+}
+html.dark .text-\[\#B12704\] {
+  color: #F87171;
+}
+html.dark .text-\[\#C45500\] {
+  color: #F5A623;
+}
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: #4ADE80;
+}
+html.dark .text-red-700,
+html.dark .text-red-800,
+html.dark .text-red-900 {
+  color: #FCA5A5;
+}
+html.dark .text-amber-700,
+html.dark .text-amber-900,
+html.dark .text-amber-950 {
+  color: #FCD34D;
+}
+
+/* Keep high-contrast dark ink on amber #FF9900 primary CTAs */
+html.dark .bg-\[\#FF9900\],
+html.dark .bg-\[\#FF9900\].text-\[\#0F1111\] {
+  color: #0F1111;
+}
+html.dark .bg-\[\#FF9900\]:hover {
+  color: #0F1111;
+}
+
+/* Crisp contrast for dark navy action buttons in dark mode */
+html.dark button.bg-\[\#232F3E\] {
+  background-color: #212D3C;
+  border: 1px solid #3E4C5E;
+}
+html.dark button.bg-\[\#232F3E\]:hover {
+  background-color: #2B3A4E;
+}
+
+/* Hairlines & dividers */
+html.dark .border-\[\#D5D9D9\] {
+  border-color: #30363D;
+}
+html.dark .border-\[\#EAEDED\] {
+  border-color: #252C36;
+}
+html.dark .border-\[\#232F3E\] {
+  border-color: #222B38;
+}
+html.dark .border-\[\#131921\] {
+  border-color: #1F2733;
+}
+html.dark .border-\[\#888C8C\] {
+  border-color: #586575;
+}
+html.dark .border-amber-200,
+html.dark .border-amber-300,
+html.dark .border-amber-400 {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+html.dark .border-red-200,
+html.dark .border-red-300,
+html.dark .border-red-400 {
+  border-color: rgba(248, 113, 113, 0.45);
+}
+html.dark .border-emerald-500 {
+  border-color: rgba(52, 211, 153, 0.65);
+}
+html.dark .border-\[\#007185\] {
+  border-color: #4DB8C9;
+}
+html.dark .ring-\[\#007185\] {
+  --tw-ring-color: #4DB8C9;
+}
+html.dark .divide-\[\#D5D9D9\] > :not(:last-child) {
+  border-color: #30363D;
+}
+html.dark .divide-\[\#EAEDED\] > :not(:last-child) {
+  border-color: #252C36;
+}
+
+/* Secondary buttons inside dark mode */
+html.dark select,
+html.dark input {
+  color: #E6EDF3;
+}
+html.dark input::placeholder {
+  color: #6E7A89;
+}
+html.dark select option {
+  background-color: #161B22;
+  color: #E6EDF3;
+}
+
+/* Image fallback subtle dark gradient */
+html.dark .from-slate-100.to-slate-200 {
+  background-image: linear-gradient(to bottom right, #1C232D, #252E3C);
+}

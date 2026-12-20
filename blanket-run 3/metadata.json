@@ -1,0 +1,6 @@
+{
+  "name": "Blanket Run",
+  "description": "Coordinate donated blankets and winter jackets from collection points to nearby shelters with atomic volunteer claims and live mid-route stock updates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
